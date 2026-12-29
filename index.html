@@ -62,7 +62,7 @@ function go(v){n=v;k=0;show()}
 function show(){
 [...lights.children].forEach((l,i)=>l.classList.toggle('on',i<n));
 if(n<0){card.innerHTML='<h2>Дорогие родители!</h2><p>Ваши подарки запечатаны восемью волшебными печатями. Разгадайте все загадки, и гирлянда загорится целиком.</p><button id="b">Вскрыть конверт</button>';card.querySelector('#b').onclick=()=>go(0);return}
-if(n>=L.length){card.innerHTML='<h2>Все печати сняты! 🎁</h2><p>Ваши подарки спрятаны здесь:</p><p class="big">В ШКАФУ 🎁</p><img id="final-meme" src="https://github.com/user-attachments/assets/e34dd80b-f495-4535-add2-9e57d62d87d1" alt="Мем про утро первого января" loading="lazy"><p>С Новым годом!</p><button class="alt" id="r">Начать заново</button>';card.querySelector('#r').onclick=()=>go(-1);return}
+if(n>=L.length){card.innerHTML='<h2>Все печати сняты! 🎁</h2><p>Ваши подарки спрятаны здесь:</p><p class="big">В ШКАФУ 🎁</p><img id="final-meme" src="meme.jpg" alt="Мем про утро первого января" loading="lazy"><p>С Новым годом!</p><button class="alt" id="r">Начать заново</button>';card.querySelector('#r').onclick=()=>go(-1);return}
 const x=L[n];
 card.innerHTML=`<div class="seal">${n+1}</div><h2>${x.t}</h2><p class="q">${x.q}</p>${x.big?`<p class="big">${x.big}</p>`:''}${x.v?`<p class="q"><b>${x.v}</b></p>`:''}<input id="in" aria-label="Ваш ответ" placeholder="Ваш ответ" autocomplete="off"><button id="b">Проверить</button><button class="alt" id="hb">Попросить подсказку</button><p id="msg"></p>`;
 const inp=card.querySelector('#in'),msg=card.querySelector('#msg');
