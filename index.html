@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Почта Деда Мороза</title>
+<meta name="description" content="Новогодний квест: восемь загадок на пути к подаркам.">
+<link href="https://fonts.googleapis.com/css2?family=Kurale&family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:linear-gradient(#070d24,#17305c 60%,#3b5d8f) fixed;color:#eef4ff;font:19px/1.55 Alegreya,Georgia,serif}
+body::before{content:"";position:fixed;top:30px;right:24px;width:60px;height:60px;border-radius:50%;background:#fff1c1;box-shadow:0 0 50px 14px #fff1c155}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:110px;background:linear-gradient(#0000 55%,#eaf2ff 56%),conic-gradient(from 150deg at 50% 0,#0f3b33 60deg,#0000 0) 0 0/70px 90px repeat-x;pointer-events:none}
+main{position:relative;z-index:1;max-width:560px;margin:auto;padding:24px 16px 140px;text-align:center}
+h1,h2{font-family:Kurale,Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:2.6rem;margin:60px 0 16px;color:#ffd978;text-shadow:0 0 24px #ffd97888}
+#lights{display:flex;justify-content:space-between;border-top:2px solid #6f86ad;margin:0 8px 24px}
+#lights i{width:22px;height:32px;margin-top:4px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:#40557c;transition:.6s}
+#lights i.on{background:var(--c);box-shadow:0 0 18px 5px var(--c)}
+article{position:relative;margin-top:40px;padding:24px 20px;background:#fffaf0;color:#172442;border:10px solid transparent;border-image:repeating-linear-gradient(45deg,#c92f45 0 12px,#fff 12px 20px,#1f6b4f 20px 32px,#fff 32px 40px) 10;box-shadow:0 20px 50px #0008}
+h2{margin:0 0 12px;color:#a81f36}
+.q{white-space:pre-line}
+.big{font:2rem/1.5 Kurale,serif;letter-spacing:.06em;margin:12px 0;white-space:pre-line}
+.seal{width:64px;height:64px;margin:-52px auto 8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8506a,#8e1229);color:#ffe6a3;font:1.8rem/64px Kurale,serif;box-shadow:0 4px 10px #0006,inset 0 0 0 4px #ffffff33}
+input,button{font:inherit;width:100%;padding:12px;border-radius:8px;margin-top:10px}
+input{border:2px solid #8a9bc0;background:#fff;color:#172442;text-align:center}
+button{border:0;background:linear-gradient(#cf334b,#961830);box-shadow:0 4px 0 #660d1f;color:#fff;font-weight:700;cursor:pointer}
+button.alt{background:none;box-shadow:none;color:#1f6b4f;text-decoration:underline;font-weight:400}
+:focus-visible{outline:3px solid #e8a317;outline-offset:2px}
+#msg{min-height:1.5em;margin:10px 0 0;font-weight:700;color:#a81f36}
+.shake{animation:s .4s}@keyframes s{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.snow{position:fixed;top:-30px;pointer-events:none;color:#fff;opacity:.6;animation:f linear infinite}
+@keyframes f{to{transform:translate(40px,110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.shake{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Почта Деда Мороза</h1>
+<div id="lights" aria-hidden="true"></div>
+<article id="card" aria-live="polite"></article>
+</main>
+<script>
+const L=[
+{t:'Замёрзшее письмо',q:'Мороз рассыпал буквы. Соберите из них слово.',big:'ЛАДРИГНЯ',a:['гирлянда'],h:['Это то, что светится в новогодние дни.','Первые две буквы ответа: ГИ.']},
+{t:'Следы на снегу',q:'Какие две буквы идут дальше? Напишите их подряд.',big:'О, Д, Т, Ч, П, Ш, С, ?, ?',a:['вд'],h:['Это первые буквы очень знакомых слов.','Посчитайте вслух: один, два…']},
+{t:'Стих у окна',q:'В этих строках прячется маленький огонёк. Найдите его.',v:'Скрипит за дверью старый наст,\nВ окне мороз рисует сад,\nЕль тихо ждёт в углу без нас,\nЧасы торопятся назад,\nКамин ворчит в который раз,\nА тени на стене не спят.',a:['свечка'],h:['Смысл стиха не важен. Посмотрите на начало строк.','Читайте первые буквы сверху вниз.']},
+{t:'Три коробки',q:'Подарок лежит в одной коробке. Правдива только ОДНА надпись.\n\nКрасная: «Подарок здесь».\nСиняя: «Подарок не здесь».\nЗелёная: «В красной подарка нет».\n\nКакого цвета нужная коробка?',a:['синяя','синей','всиней','синий'],h:['Красная и зелёная спорят, значит одна из них права.','Тогда надпись на синей коробке лжёт.']},
+{t:'Ёлочная арифметика',q:'Чему равна последняя строка?',big:'❄️ + ❄️ + ❄️ = 30\n❄️ + 🔔 + 🔔 = 20\n🔔 + 🕯️ + 🕯️ = 9\n🕯️ + 🔔 × ❄️ = ?',a:['52'],h:['Сначала найдите снежинку, потом колокольчик и свечу.','Умножение выполняется раньше сложения.']},
+{t:'Загадочная пустота',q:'Чем больше из неё берёшь, тем больше она становится. Что это?',a:['яма','ямка','дыра'],h:['Её можно выкопать лопатой.','Три буквы, первая Я.']},
+{t:'Календарь Деда Мороза',q:'Сколько месяцев в году имеют 28 дней?',a:['12','двенадцать','все','всемесяцы'],h:['Вопрос не про «только 28 дней».','Есть ли 28-е число в январе?']},
+{t:'Последняя печать',q:'Ношу чужие шубы, а сам не согреваюсь.\nЕсть плечики, да нет голов.\nСтою, молчу и тайны охраняю.\nКто я?',a:['шкаф'],h:['Это стоит у вас дома.','У него есть дверцы.']}
+];
+const colors=['#ff5a6e','#ffd23f','#4fe3a1','#5ab8ff','#d98cff','#ff9d42','#7df0ff','#ff8fd0'];
+const card=document.getElementById('card'),lights=document.getElementById('lights');
+let n=-1,k=0;
+
+lights.innerHTML=colors.map(c=>`<i style="--c:${c}"></i>`).join('');
+function go(v){n=v;k=0;show()}
+function show(){
+[...lights.children].forEach((l,i)=>l.classList.toggle('on',i<n));
+if(n<0){card.innerHTML='<h2>Дорогие родители!</h2><p>Ваши подарки запечатаны восемью волшебными печатями. Разгадайте все загадки, и гирлянда загорится целиком.</p><button id="b">Вскрыть конверт</button>';card.querySelector('#b').onclick=()=>go(0);return}
+if(n>=L.length){card.innerHTML='<h2>Все печати сняты! 🎁</h2><p>Ваши подарки спрятаны здесь:</p><p class="big">В ШКАФУ 🎁</p><p>С Новым годом!</p><button class="alt" id="r">Начать заново</button>';card.querySelector('#r').onclick=()=>go(-1);return}
+const x=L[n];
+card.innerHTML=`<div class="seal">${n+1}</div><h2>${x.t}</h2><p class="q">${x.q}</p>${x.big?`<p class="big">${x.big}</p>`:''}${x.v?`<p class="q"><b>${x.v}</b></p>`:''}<input id="in" aria-label="Ваш ответ" placeholder="Ваш ответ" autocomplete="off"><button id="b">Проверить</button><button class="alt" id="hb">Попросить подсказку</button><p id="msg"></p>`;
+const inp=card.querySelector('#in'),msg=card.querySelector('#msg');
+const check=()=>{const v=inp.value.toLowerCase().replace(/ё/g,'е').replace(/[^а-я0-9]/g,'');
+if(x.a.includes(v))go(n+1);else{msg.textContent='Печать не поддаётся. Попробуйте ещё.';card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake')}};
+card.querySelector('#b').onclick=check;
+inp.onkeydown=e=>{if(e.key==='Enter')check()};
+card.querySelector('#hb').onclick=()=>{msg.textContent=x.h[k%2];k++}
+}
+for(let i=0;i<24;i++){const s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.cssText=`left:${Math.random()*96}%;font-size:${8+Math.random()*16}px;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s`;document.body.appendChild(s)}
+show();
+</script>
+</body>
+</html>
