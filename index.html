@@ -23,6 +23,7 @@ h2{margin:0 0 12px;color:#a81f36}
 .q{white-space:pre-line}
 .big{font:2rem/1.5 Kurale,serif;letter-spacing:.06em;margin:12px 0;white-space:pre-line}
 .seal{width:64px;height:64px;margin:-52px auto 8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8506a,#8e1229);color:#ffe6a3;font:1.8rem/64px Kurale,serif;box-shadow:0 4px 10px #0006,inset 0 0 0 4px #ffffff33}
+#final-meme{display:block;width:100%;height:auto;margin:20px auto 8px;border-radius:8px;box-shadow:0 6px 18px #0003}
 input,button{font:inherit;width:100%;padding:12px;border-radius:8px;margin-top:10px}
 input{border:2px solid #8a9bc0;background:#fff;color:#172442;text-align:center}
 button{border:0;background:linear-gradient(#cf334b,#961830);box-shadow:0 4px 0 #660d1f;color:#fff;font-weight:700;cursor:pointer}
@@ -61,7 +62,7 @@ function go(v){n=v;k=0;show()}
 function show(){
 [...lights.children].forEach((l,i)=>l.classList.toggle('on',i<n));
 if(n<0){card.innerHTML='<h2>Дорогие родители!</h2><p>Ваши подарки запечатаны восемью волшебными печатями. Разгадайте все загадки, и гирлянда загорится целиком.</p><button id="b">Вскрыть конверт</button>';card.querySelector('#b').onclick=()=>go(0);return}
-if(n>=L.length){card.innerHTML='<h2>Все печати сняты! 🎁</h2><p>Ваши подарки спрятаны здесь:</p><p class="big">В ШКАФУ 🎁</p><p>С Новым годом!</p><button class="alt" id="r">Начать заново</button>';card.querySelector('#r').onclick=()=>go(-1);return}
+if(n>=L.length){card.innerHTML='<h2>Все печати сняты! 🎁</h2><p>Ваши подарки спрятаны здесь:</p><p class="big">В ШКАФУ 🎁</p><img id="final-meme" src="https://github.com/user-attachments/assets/e34dd80b-f495-4535-add2-9e57d62d87d1" alt="Мем про утро первого января" loading="lazy"><p>С Новым годом!</p><button class="alt" id="r">Начать заново</button>';card.querySelector('#r').onclick=()=>go(-1);return}
 const x=L[n];
 card.innerHTML=`<div class="seal">${n+1}</div><h2>${x.t}</h2><p class="q">${x.q}</p>${x.big?`<p class="big">${x.big}</p>`:''}${x.v?`<p class="q"><b>${x.v}</b></p>`:''}<input id="in" aria-label="Ваш ответ" placeholder="Ваш ответ" autocomplete="off"><button id="b">Проверить</button><button class="alt" id="hb">Попросить подсказку</button><p id="msg"></p>`;
 const inp=card.querySelector('#in'),msg=card.querySelector('#msg');
